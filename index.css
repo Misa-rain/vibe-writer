@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white overflow-hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-black/30 backdrop-blur-xl border border-white/10;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Atmospheric background animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Tiptap Editor Styles */
+.tiptap {
+  @apply min-h-[50vh] outline-none;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap ul, .tiptap ol {
+  padding: 0 1rem;
+  margin: 1rem 0;
+  list-style-type: disc;
+}
+
+.tiptap ol {
+  list-style-type: decimal;
+}
+
+.tiptap blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid rgba(255, 255, 255, 0.2);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+.tiptap hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 2rem 0;
+}
+
+.tiptap h1 { font-size: 2rem; font-weight: bold; margin: 1.5rem 0 1rem; }
+.tiptap h2 { font-size: 1.5rem; font-weight: bold; margin: 1.2rem 0 0.8rem; }
+.tiptap h3 { font-size: 1.25rem; font-weight: bold; margin: 1rem 0 0.5rem; }
+
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding: 0;
+}
+
+.tiptap ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.tiptap ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  user-select: none;
+  margin-top: 0.25rem;
+}
+
+.tiptap ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+}
+
+.tiptap a {
+  @apply text-blue-400 underline cursor-pointer;
+}
+
+.tiptap sub {
+  vertical-align: sub;
+  font-size: smaller;
+}
+
+.tiptap sup {
+  vertical-align: super;
+  font-size: smaller;
+}
+
+/* Resize handle styling */
+.rich-text-editor .resize-y::-webkit-resizer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.2)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='21' y1='21' x2='14' y2='21'%3E%3C/line%3E%3Cline x1='21' y1='21' x2='21' y2='14'%3E%3C/line%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom right;
+}
+
+.light .rich-text-editor .resize-y::-webkit-resizer {
+  stroke: rgba(0,0,0,0.2);
+}
